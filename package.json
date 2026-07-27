@@ -7,9 +7,10 @@
     "dev": "node ./node_modules/vite/bin/vite.js",
     "build": "node ./node_modules/typescript/bin/tsc -b && node ./node_modules/vite/bin/vite.js build",
     "lint": "node ./node_modules/oxlint/bin/oxlint",
-    "preview": "node ./node_modules/vite/bin/vite.js preview",
+    "preview": "npm run build && wrangler dev",
     "test": "node --test --experimental-strip-types src/__tests__/unitAndIntegration.test.ts",
-    "test:e2e": "node scripts/test-e2e.cjs"
+    "test:e2e": "node scripts/test-e2e.cjs",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@types/leaflet": "^1.9.21",
@@ -21,6 +22,7 @@
     "recharts": "^3.10.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.47.0",
     "@types/node": "^24.13.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
@@ -31,6 +33,7 @@
     "tailwindcss": "^3.4.3",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "~6.0.2",
-    "vite": "^8.1.1"
+    "vite": "^8.1.1",
+    "wrangler": "^4.114.0"
   }
 }
